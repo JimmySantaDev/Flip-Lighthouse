@@ -25,10 +25,13 @@ Unzipping a newer release over the card replaces the launcher, the game and `lig
 
 | Flip | Game |
 | --- | --- |
-| A / B | A / B |
-| L2 or R2 | Z |
-| L1 / R1 | L / R |
+| A | Jump |
+| B | Attack |
+| L2 | Crouch (Z) |
+| R2 | Center the camera (R) |
+| L1 | L |
 | Right stick | C buttons |
+| D-pad | D-pad |
 | Start | Start |
 | Select | Settings menu |
 | Menu + Start | Quit to the Flip menu |
