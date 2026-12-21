@@ -1,0 +1,40 @@
+# Lighthouse for the Miyoo Flip
+
+Banjo-Kazooie as a native port, set up for the Miyoo Flip running JimmyOS or Zlyme. The release zip copies straight onto the SD card. No game data is included: you add your own ROM.
+
+## Install
+
+1. Download `Flip-Lighthouse.zip` from the latest release.
+2. Unzip it onto the root of the Flip's main SD card. It adds `Roms/Ports (PORTS)/Lighthouse.sh` and the `lighthouse` folder.
+3. Copy your ROM into `Roms/Ports (PORTS)/lighthouse/baseroms/`. Your Banjo-Kazooie ROM as a .z64 file: USA v1.0, USA v1.1, Japan or PAL. Convert a .n64 copy to .z64 first.
+4. On the Flip, open Ports and start it. The first start builds `bk.o2r` from the ROM, which takes a few minutes. When it asks "Run Lighthouse?", choose No and the game restarts by itself.
+
+Unzipping a newer release over the card replaces the launcher, the game and `lighthouse.cfg.json`. It leaves your ROM and saves alone, and `bk.o2r` is rebuilt when the game needs it.
+
+## Flip settings
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Frame rate | 30 | The port's default matches 60 Hz, too heavy for the RK3566 |
+| VSync | On | No tearing |
+| Anti-aliasing | Off | Saves GPU time |
+| Texture filter | Linear | Cheapest smooth filter |
+| Menu at start | Closed | The game starts straight away |
+
+## Controls
+
+| Flip | Game |
+| --- | --- |
+| A / B | A / B |
+| L2 or R2 | Z |
+| L1 / R1 | L / R |
+| Right stick | C buttons |
+| Start | Start |
+| Select | Settings menu |
+| Menu + Start | Quit to the Flip menu |
+
+## How this repo works
+
+`port.lock` pins the PortMaster Multiverse build by URL and SHA-256. `files/` holds the Flip launcher and settings. `build.py` downloads the pin, checks it, drops the x86_64 builds and writes the SD card zip. Pushing a tag such as `v1` builds the zip in GitHub Actions and publishes it as a release.
+
+The port itself is by [HarbourMasters](https://github.com/HarbourMasters/Lighthouse), packaged for handhelds by the [PortMaster](https://portmaster.games) team. This repo only adds the Flip setup.
