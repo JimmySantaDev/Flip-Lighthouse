@@ -20,6 +20,11 @@ source $controlfolder/control.txt
 [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
 get_controls
 
+# Zlyme starts ports in its light CPU class (648 MHz floor). This is a 3D
+# game, so ask for the class Zlyme gives its N64 emulators (1104 MHz floor).
+# NextUI goes back to its own class on exit. Other firmwares skip this.
+command -v zlyme-governor >/dev/null 2>&1 && zlyme-governor emu n64 >/dev/null 2>&1
+
 GAMEDIR="/$directory/ports/lighthouse"
 BINARY="Lighthouse.${DEVICE_ARCH}"
 
